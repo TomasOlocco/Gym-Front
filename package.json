@@ -1,6 +1,6 @@
 {
-  "name": "front-lubricentro-l",
-  "version": "0.1.0",
+  "name": "gym-front",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "vue-cli-service serve",
