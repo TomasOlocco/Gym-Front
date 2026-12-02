@@ -1,25 +1,9 @@
-.DS_Store
 node_modules
-/dist
-
-
-# env files (NUNCA subir credenciales ni URLs de producción)
+dist
 .env
 .env.*
-.env.local
-.env.*.local
-
-# Log files
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-
-# Editor directories and files
-.idea
+!.env.example
+*.log
+.DS_Store
 .vscode
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+.idea
