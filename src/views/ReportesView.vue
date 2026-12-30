@@ -7,7 +7,7 @@
       </div>
     </div>
 
-    <div class="card card-body mb-3 d-flex flex-row flex-wrap gap-2 align-items-end">
+    <div class="card filtros-bar align-items-end mb-3">
       <div class="chip-filtros me-2">
         <button v-for="p in PRESETS" :key="p.id" class="btn" :class="preset === p.id ? 'btn-dark' : 'btn-light'" @click="aplicar(p.id)">{{ p.label }}</button>
       </div>

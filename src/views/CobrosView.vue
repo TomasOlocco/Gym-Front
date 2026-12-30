@@ -11,7 +11,7 @@
       </div>
     </div>
 
-    <div class="card card-body mb-3 d-flex flex-row flex-wrap gap-2 align-items-end">
+    <div class="card filtros-bar align-items-end mb-3">
       <div class="chip-filtros me-2">
         <button v-for="p in PRESETS" :key="p.id" class="btn" :class="preset === p.id ? 'btn-dark' : 'btn-light'" @click="aplicarPreset(p.id)">{{ p.label }}</button>
       </div>
@@ -54,7 +54,7 @@
       <div v-else-if="!r.pagos.length" class="empty-state"><i class="bi bi-receipt"></i>No hay cobros en el período.</div>
       <div v-else class="table-responsive">
         <table class="table table-hover">
-          <thead><tr><th>Fecha</th><th>Socio</th><th>Concepto</th><th>Medio</th><th>Cobró</th><th class="num">Monto</th><th v-if="puede()"></th></tr></thead>
+          <thead><tr><th>Fecha</th><th>Socio</th><th class="col-oculta-sm">Concepto</th><th class="col-oculta-sm">Medio</th><th class="col-oculta-md">Cobró</th><th class="num">Monto</th><th v-if="puede()"></th></tr></thead>
           <tbody>
             <tr v-for="p in r.pagos" :key="p.id">
               <td class="small text-nowrap">{{ fechaHora(p.fecha) }}</td>
@@ -62,9 +62,9 @@
                 <RouterLink v-if="p.socio" :to="`/socios/${p.socio.id}`" class="fw-semibold">{{ p.socio.apellido }}, {{ p.socio.nombre }}</RouterLink>
                 <span v-else class="text-secondary">—</span>
               </td>
-              <td>{{ p.concepto }}</td>
-              <td class="small">{{ METODOS[p.metodo] }}</td>
-              <td class="small text-secondary">{{ p.usuario?.nombre || '—' }}</td>
+              <td class="col-oculta-sm">{{ p.concepto }}</td>
+              <td class="small col-oculta-sm">{{ METODOS[p.metodo] }}</td>
+              <td class="small text-secondary col-oculta-md">{{ p.usuario?.nombre || '—' }}</td>
               <td class="num fw-semibold">{{ money(p.monto) }}</td>
               <td v-if="puede()" class="text-end">
                 <button class="btn btn-sm btn-link text-secondary" title="Anular cobro" @click="anular(p)"><i class="bi bi-trash"></i></button>

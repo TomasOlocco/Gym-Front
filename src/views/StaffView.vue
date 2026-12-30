@@ -17,13 +17,13 @@
     <div class="card">
       <div class="table-responsive">
         <table class="table table-hover">
-          <thead><tr><th>Nombre</th><th>Email</th><th>Rol</th><th>Teléfono</th><th>Estado</th><th></th></tr></thead>
+          <thead><tr><th>Nombre</th><th class="col-oculta-sm">Email</th><th>Rol</th><th class="col-oculta-md">Teléfono</th><th>Estado</th><th></th></tr></thead>
           <tbody>
             <tr v-for="u in usuarios" :key="u.id" :class="{ 'opacity-50': !u.activo }">
               <td class="fw-semibold">{{ nombreCompleto(u) }}<span v-if="u.id === auth.user.id" class="text-secondary small fw-normal"> (vos)</span></td>
-              <td class="small">{{ u.email }}</td>
+              <td class="small col-oculta-sm">{{ u.email }}</td>
               <td><span class="estado-badge" :class="u.rol === 'admin' ? 'bg-soft-primary' : 'bg-soft-info'">{{ ROLES[u.rol] }}</span></td>
-              <td class="small">{{ u.telefono || '—' }}</td>
+              <td class="small col-oculta-md">{{ u.telefono || '—' }}</td>
               <td class="small">{{ u.activo ? 'Activo' : 'Inactivo' }}</td>
               <td class="text-end"><button class="btn btn-sm btn-light" @click="editar(u)"><i class="bi bi-pencil"></i></button></td>
             </tr>

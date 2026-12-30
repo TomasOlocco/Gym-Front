@@ -1,5 +1,6 @@
 <template>
-  <div>
+  <div v-if="!max" class="empty-state py-4"><i class="bi bi-bar-chart"></i>{{ vacio }}</div>
+  <div v-else>
     <div class="bar-max">Máximo: {{ formato(max) }}</div>
     <div class="bar-chart" :style="{ height: `${alto}px` }" role="img" :aria-label="ariaLabel">
       <div v-for="(d, i) in datos" :key="i" class="bar-col">
@@ -23,6 +24,7 @@ const props = defineProps({
   formato: { type: Function, default: (v) => v },
   ariaLabel: { type: String, default: 'Gráfico de barras' },
   maxEtiquetas: { type: Number, default: 14 },
+  vacio: { type: String, default: 'Sin datos en este período.' },
 });
 
 const max = computed(() => Math.max(0, ...props.datos.map((d) => d.valor)));

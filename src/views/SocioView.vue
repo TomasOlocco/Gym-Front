@@ -77,9 +77,14 @@
             <span class="text-secondary">{{ fecha(r.fecha, { corta: true }) }} {{ r.clase.horaInicio }}</span>
           </div>
         </div>
-        <div v-if="puede('recepcion')" class="card card-body small">
-          <button v-if="s.activo" class="btn btn-sm btn-outline-danger" @click="cambiarActivo(false)">Dar de baja al socio</button>
-          <button v-else class="btn btn-sm btn-outline-success" @click="cambiarActivo(true)">Reactivar socio</button>
+        <!-- La baja es poco frecuente y pide confirmación: va como enlace discreto, no como botón rojo -->
+        <div v-if="puede('recepcion')" class="no-print">
+          <button v-if="s.activo" class="btn btn-sm btn-link text-secondary text-decoration-none px-1" @click="cambiarActivo(false)">
+            <i class="bi bi-person-dash me-1"></i>Dar de baja al socio
+          </button>
+          <button v-else class="btn btn-outline-success w-100" @click="cambiarActivo(true)">
+            <i class="bi bi-person-check me-1"></i>Reactivar socio
+          </button>
         </div>
       </div>
     </div>
@@ -91,13 +96,13 @@
         <div v-if="!s.membresias.length" class="empty-state">Todavía no tiene membresías.</div>
         <div v-else class="table-responsive">
           <table class="table">
-            <thead><tr><th>Plan</th><th>Desde</th><th>Hasta</th><th class="num">Precio</th><th class="num">Pagado</th><th></th></tr></thead>
+            <thead><tr><th>Plan</th><th class="col-oculta-sm">Desde</th><th>Hasta</th><th class="num col-oculta-sm">Precio</th><th class="num">Pagado</th><th></th></tr></thead>
             <tbody>
               <tr v-for="m in s.membresias" :key="m.id" :class="{ 'text-decoration-line-through text-secondary': m.estado === 'cancelada' }">
                 <td class="fw-semibold">{{ m.plan.nombre }}<div v-if="m.notas" class="small text-secondary fw-normal">{{ m.notas }}</div></td>
-                <td>{{ fecha(m.fechaInicio) }}</td>
+                <td class="col-oculta-sm">{{ fecha(m.fechaInicio) }}</td>
                 <td>{{ fecha(m.fechaFin) }}</td>
-                <td class="num">{{ money(m.precio) }}</td>
+                <td class="num col-oculta-sm">{{ money(m.precio) }}</td>
                 <td class="num" :class="{ 'text-danger': m.estado === 'activa' && m.pagado < m.precio }">{{ money(m.pagado) }}</td>
                 <td class="text-end text-nowrap">
                   <template v-if="m.estado === 'activa'">
@@ -120,12 +125,12 @@
         <div v-if="!s.pagos.length" class="empty-state">Sin pagos registrados.</div>
         <div v-else class="table-responsive">
           <table class="table">
-            <thead><tr><th>Fecha</th><th>Concepto</th><th>Medio</th><th class="num">Monto</th></tr></thead>
+            <thead><tr><th>Fecha</th><th>Concepto</th><th class="col-oculta-sm">Medio</th><th class="num">Monto</th></tr></thead>
             <tbody>
               <tr v-for="p in s.pagos" :key="p.id">
                 <td class="small">{{ fechaHora(p.fecha) }}</td>
                 <td>{{ p.concepto }}</td>
-                <td class="small">{{ METODOS[p.metodo] }}</td>
+                <td class="small col-oculta-sm">{{ METODOS[p.metodo] }}</td>
                 <td class="num fw-semibold">{{ money(p.monto) }}</td>
               </tr>
             </tbody>

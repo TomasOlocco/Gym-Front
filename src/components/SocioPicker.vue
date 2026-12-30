@@ -1,14 +1,13 @@
 <template>
   <div class="picker" @focusout="onFocusOut">
-    <div class="position-relative">
-      <i class="bi bi-search position-absolute text-secondary" style="left: 0.8rem; top: 50%; transform: translateY(-50%)"></i>
+    <div class="buscador" style="max-width: none">
+      <i class="bi bi-search"></i>
       <input
         ref="input"
         v-model="q"
         type="search"
         class="form-control"
         :class="inputClass"
-        style="padding-left: 2.3rem"
         :placeholder="placeholder"
         :autofocus="autofocus"
         autocomplete="off"

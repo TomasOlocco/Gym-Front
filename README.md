@@ -35,7 +35,7 @@ npm start          # sirve dist/ como SPA (puerto $PORT o 8080)
 | | Equipamiento | Inventario, estado, service preventivo y registro de mantenimientos |
 | Administración | Planes, Gastos, Reportes, Staff, Configuración | Sólo admin (Planes también recepción) |
 
-El menú se arma según el rol del usuario (`src/router/index.js`, campo `meta.roles`).
+El menú se arma según el rol del usuario (`src/router/index.js`, campo `meta.roles`). El botón de arriba a la izquierda lo achica a una tira de íconos (queda recordado en ese navegador). En pantallas chicas las tablas muestran las columnas principales y los formularios se abren como panel desde abajo.
 
 ## Estructura
 

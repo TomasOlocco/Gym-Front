@@ -9,17 +9,20 @@
     </div>
 
     <div class="card">
-      <div class="card-body d-flex flex-wrap gap-2 border-bottom">
+      <div class="filtros-bar border-bottom">
         <div class="chip-filtros">
           <button class="btn" :class="!grupo ? 'btn-dark' : 'btn-light'" @click="grupo = ''">Todos</button>
           <button v-for="g in grupos" :key="g" class="btn" :class="grupo === g ? 'btn-dark' : 'btn-light'" @click="grupo = g">{{ g }}</button>
         </div>
-        <input v-model="texto" type="search" class="form-control ms-auto" style="max-width: 240px" placeholder="Buscar ejercicio" />
+        <div class="buscador ms-sm-auto" style="max-width: 260px">
+          <i class="bi bi-search"></i>
+          <input v-model="texto" type="search" class="form-control" placeholder="Buscar ejercicio" aria-label="Buscar ejercicio" />
+        </div>
       </div>
       <div v-if="!filtrados.length" class="empty-state"><i class="bi bi-search"></i>No hay ejercicios para mostrar.</div>
       <div v-else class="table-responsive">
         <table class="table table-hover">
-          <thead><tr><th>Ejercicio</th><th>Grupo</th><th>Equipo / máquina</th><th></th></tr></thead>
+          <thead><tr><th>Ejercicio</th><th>Grupo</th><th class="col-oculta-sm">Equipo / máquina</th><th></th></tr></thead>
           <tbody>
             <tr v-for="e in filtrados" :key="e.id">
               <td>
@@ -27,7 +30,7 @@
                 <small v-if="e.descripcion" class="text-secondary text-truncate-2">{{ e.descripcion }}</small>
               </td>
               <td><span class="estado-badge bg-soft-secondary">{{ e.grupoMuscular }}</span></td>
-              <td class="small">
+              <td class="small col-oculta-sm">
                 {{ e.equipo?.nombre || '—' }}
                 <EstadoBadge v-if="e.equipo && e.equipo.estado !== 'operativo'" :estado="e.equipo.estado" tipo="equipo" class="ms-1" />
               </td>

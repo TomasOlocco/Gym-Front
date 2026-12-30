@@ -12,7 +12,7 @@
       <div class="col-lg-6">
         <div class="card h-100">
           <div class="card-header">Datos del gimnasio</div>
-          <div class="card-body row g-3">
+          <div class="card-body row g-3 align-content-start">
             <div class="col-12"><label class="form-label">Nombre *</label><input v-model="f.nombre" class="form-control" required maxlength="80" /></div>
             <div class="col-12"><label class="form-label">Slogan</label><input v-model="f.slogan" class="form-control" maxlength="120" /></div>
             <div class="col-12"><label class="form-label">Dirección</label><input v-model="f.direccion" class="form-control" maxlength="150" /></div>
@@ -25,7 +25,7 @@
       <div class="col-lg-6">
         <div class="card h-100">
           <div class="card-header">Reglas de acceso y vencimientos</div>
-          <div class="card-body row g-3">
+          <div class="card-body row g-3 align-content-start">
             <div class="col-md-6">
               <label class="form-label">Aviso de vencimiento (días antes)</label>
               <input v-model.number="f.diasAvisoVencimiento" type="number" min="0" max="60" class="form-control" />

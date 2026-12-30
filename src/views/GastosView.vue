@@ -8,7 +8,7 @@
       <button class="btn btn-primary" @click="editar()"><i class="bi bi-plus-lg me-1"></i>Nuevo gasto</button>
     </div>
 
-    <div class="card card-body mb-3 d-flex flex-row flex-wrap gap-2 align-items-end">
+    <div class="card filtros-bar align-items-end mb-3">
       <div>
         <label class="form-label small mb-1">Mes</label>
         <input v-model="mes" type="month" class="form-control form-control-sm" @change="cargar" />
@@ -44,13 +44,13 @@
           <div v-if="!r.gastos.length" class="empty-state"><i class="bi bi-wallet2"></i>No hay gastos en el período.</div>
           <div v-else class="table-responsive">
             <table class="table table-hover">
-              <thead><tr><th>Fecha</th><th>Concepto</th><th>Categoría</th><th>Medio</th><th class="num">Monto</th><th></th></tr></thead>
+              <thead><tr><th>Fecha</th><th>Concepto</th><th class="col-oculta-sm">Categoría</th><th class="col-oculta-md">Medio</th><th class="num">Monto</th><th></th></tr></thead>
               <tbody>
                 <tr v-for="g in r.gastos" :key="g.id">
                   <td class="small text-nowrap">{{ fecha(g.fecha) }}</td>
                   <td>{{ g.concepto }}<div v-if="g.notas" class="small text-secondary">{{ g.notas }}</div></td>
-                  <td><span class="estado-badge bg-soft-secondary">{{ CATEGORIAS_GASTO[g.categoria] || g.categoria }}</span></td>
-                  <td class="small">{{ METODOS[g.metodo] }}</td>
+                  <td class="col-oculta-sm"><span class="estado-badge bg-soft-secondary">{{ CATEGORIAS_GASTO[g.categoria] || g.categoria }}</span></td>
+                  <td class="small col-oculta-md">{{ METODOS[g.metodo] }}</td>
                   <td class="num fw-semibold">{{ money(g.monto) }}</td>
                   <td class="text-end text-nowrap">
                     <button class="btn btn-sm btn-link text-secondary" title="Editar" @click="editar(g)"><i class="bi bi-pencil"></i></button>

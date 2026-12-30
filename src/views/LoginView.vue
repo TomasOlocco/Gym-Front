@@ -16,7 +16,7 @@
       <small class="opacity-50">{{ gym.direccion }}</small>
     </div>
 
-    <div class="flex-grow-1 d-flex align-items-center justify-content-center p-4">
+    <div class="flex-grow-1 d-flex align-items-center justify-content-center p-4 bg-white">
       <form class="w-100" style="max-width: 380px" @submit.prevent="ingresar">
         <div class="d-lg-none text-center mb-4">
           <span class="brand-logo-lg mx-auto mb-2"><i class="bi bi-lightning-charge-fill"></i></span>

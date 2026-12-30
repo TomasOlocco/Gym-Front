@@ -11,7 +11,7 @@
     </div>
 
     <div class="card">
-      <div class="card-body d-flex flex-wrap gap-3 align-items-center border-bottom">
+      <div class="filtros-bar border-bottom">
         <div class="chip-filtros">
           <button
             v-for="f in FILTROS" :key="f.valor"
@@ -21,9 +21,9 @@
             {{ f.label }}
           </button>
         </div>
-        <div class="position-relative ms-auto" style="min-width: 240px">
-          <i class="bi bi-funnel position-absolute text-secondary" style="left: 0.75rem; top: 50%; transform: translateY(-50%)"></i>
-          <input v-model="texto" type="search" class="form-control" style="padding-left: 2.2rem" placeholder="Filtrar por nombre, DNI o teléfono" />
+        <div class="buscador ms-sm-auto">
+          <i class="bi bi-funnel"></i>
+          <input v-model="texto" type="search" class="form-control" placeholder="Filtrar por nombre, DNI o teléfono" aria-label="Filtrar socios" />
         </div>
       </div>
 
@@ -37,10 +37,10 @@
             <tr>
               <th>Socio</th>
               <th class="d-none d-md-table-cell">Contacto</th>
-              <th>Plan</th>
+              <th class="col-oculta-sm">Plan</th>
               <th>Vence</th>
               <th>Estado</th>
-              <th v-if="puede('recepcion')" class="num">Saldo</th>
+              <th v-if="puede('recepcion')" class="num col-oculta-sm">Saldo</th>
             </tr>
           </thead>
           <tbody>
@@ -55,7 +55,7 @@
                 </div>
               </td>
               <td class="d-none d-md-table-cell small">{{ s.telefono || '—' }}</td>
-              <td class="small">{{ s.plan || '—' }}</td>
+              <td class="small col-oculta-sm">{{ s.plan || '—' }}</td>
               <td class="small text-nowrap">
                 {{ s.vence ? fecha(s.vence) : '—' }}
                 <div v-if="s.diasRestantes !== null && s.estado !== 'baja'" class="text-secondary" style="font-size: 0.75rem">
@@ -63,7 +63,7 @@
                 </div>
               </td>
               <td><EstadoBadge :estado="s.estado" /></td>
-              <td v-if="puede('recepcion')" class="num" :class="{ 'text-danger fw-semibold': s.saldo > 0 }">
+              <td v-if="puede('recepcion')" class="num col-oculta-sm" :class="{ 'text-danger fw-semibold': s.saldo > 0 }">
                 {{ s.saldo > 0 ? money(s.saldo) : '—' }}
               </td>
             </tr>

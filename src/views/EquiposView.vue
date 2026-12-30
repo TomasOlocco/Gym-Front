@@ -9,7 +9,7 @@
     </div>
 
     <div class="row g-3 mb-3">
-      <div v-for="(info, k) in ESTADOS_EQUIPO" :key="k" class="col-sm-4">
+      <div v-for="(info, k) in ESTADOS_EQUIPO" :key="k" class="col-4">
         <button class="card kpi w-100 text-start" :class="{ 'border-dark': filtroEstado === k }" @click="filtroEstado = filtroEstado === k ? '' : k">
           <span class="kpi-icon" :class="`bg-soft-${info.clase}`"><i class="bi" :class="info.icono"></i></span>
           <div><div class="kpi-value">{{ equipos.filter((e) => e.estado === k).length }}</div><div class="kpi-label">{{ info.label }}</div></div>
@@ -18,7 +18,7 @@
     </div>
 
     <div class="card">
-      <div class="card-body d-flex flex-wrap gap-2 border-bottom">
+      <div class="filtros-bar border-bottom">
         <div class="chip-filtros">
           <button class="btn" :class="!tipo ? 'btn-dark' : 'btn-light'" @click="tipo = ''">Todos</button>
           <button v-for="(l, k) in TIPOS_EQUIPO" :key="k" class="btn" :class="tipo === k ? 'btn-dark' : 'btn-light'" @click="tipo = k">{{ l }}</button>
@@ -31,23 +31,23 @@
       <div v-if="!filtrados.length" class="empty-state"><i class="bi bi-gear"></i>No hay equipos para mostrar.</div>
       <div v-else class="table-responsive">
         <table class="table table-hover">
-          <thead><tr><th>Equipo</th><th>Zona</th><th class="text-center">Cant.</th><th>Estado</th><th>Próximo service</th><th>Último service</th><th></th></tr></thead>
+          <thead><tr><th>Equipo</th><th class="col-oculta-md">Zona</th><th class="text-center col-oculta-sm">Cant.</th><th>Estado</th><th class="col-oculta-sm">Próximo service</th><th class="col-oculta-md">Último service</th><th></th></tr></thead>
           <tbody>
             <tr v-for="e in filtrados" :key="e.id">
               <td>
                 <div class="fw-semibold">{{ e.nombre }}</div>
                 <small class="text-secondary">{{ TIPOS_EQUIPO[e.tipo] }}{{ e.marca ? ` · ${e.marca}` : '' }}{{ e.modelo ? ` ${e.modelo}` : '' }}</small>
               </td>
-              <td class="small">{{ e.zona || '—' }}</td>
-              <td class="text-center">{{ e.cantidad }}</td>
+              <td class="small col-oculta-md">{{ e.zona || '—' }}</td>
+              <td class="text-center col-oculta-sm">{{ e.cantidad }}</td>
               <td>
                 <select v-if="puede('instructor')" class="form-select form-select-sm" style="width: auto" :value="e.estado" @change="cambiarEstado(e, $event.target.value)">
                   <option v-for="(info, k) in ESTADOS_EQUIPO" :key="k" :value="k">{{ info.label }}</option>
                 </select>
                 <EstadoBadge v-else :estado="e.estado" tipo="equipo" />
               </td>
-              <td class="small" :class="claseService(e)">{{ e.proximoMantenimiento ? fecha(e.proximoMantenimiento) : '—' }}</td>
-              <td class="small text-secondary">{{ e.ultimoMantenimiento ? fecha(e.ultimoMantenimiento.fecha) : '—' }}</td>
+              <td class="small col-oculta-sm" :class="claseService(e)">{{ e.proximoMantenimiento ? fecha(e.proximoMantenimiento) : '—' }}</td>
+              <td class="small text-secondary col-oculta-md">{{ e.ultimoMantenimiento ? fecha(e.ultimoMantenimiento.fecha) : '—' }}</td>
               <td class="text-end text-nowrap">
                 <button class="btn btn-sm btn-light" title="Historial" @click="verHistorial(e)"><i class="bi bi-clock-history"></i></button>
                 <button v-if="puede('instructor')" class="btn btn-sm btn-light ms-1" title="Registrar mantenimiento" @click="nuevoMant(e)"><i class="bi bi-wrench-adjustable"></i></button>

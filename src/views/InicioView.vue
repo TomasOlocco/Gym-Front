@@ -78,7 +78,7 @@
               <small class="text-secondary">Total {{ num(totalSerie) }}</small>
             </div>
             <div class="card-body">
-              <BarChart :datos="serie" aria-label="Asistencias por día, últimos 14 días" :formato="(v) => `${v} ingresos`" />
+              <BarChart :datos="serie" aria-label="Asistencias por día, últimos 14 días" :formato="(v) => `${v} ingresos`" vacio="Todavía no hay ingresos registrados en estas dos semanas." />
             </div>
           </div>
         </div>
